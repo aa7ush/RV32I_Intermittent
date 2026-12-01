@@ -1,0 +1,31 @@
+# Read all RTL files
+read_verilog rtl/core/alu.v
+read_verilog rtl/core/alu_control.v
+read_verilog rtl/core/control.v
+read_verilog rtl/core/imm_gen.v
+read_verilog rtl/core/imem.v
+read_verilog rtl/core/forwarding_unit.v
+read_verilog rtl/core/regfile_dirty.v
+read_verilog rtl/core/hazard_throttle_unit.v
+read_verilog rtl/core/rv32i_core_intermittent.v
+read_verilog rtl/nvp/nvp_controller.v
+read_verilog rtl/nvp/war_undo_buffer.v
+read_verilog rtl/nvp/nv_fram_model.v
+read_verilog rtl/top/rv32i_intermittent_top.v
+
+# Elaborate & optimize
+hierarchy -check -top rv32i_intermittent_top
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+
+# Map to 2-input NAND gates + DFFs for exact Gate Equivalent (GE) calculation
+abc -g NAND
+clean
+
+# 1. Full SoC Gate-Equivalent Report
+tee -o synth/sky130/ge_full_soc_report.txt stat
+
+# 2. Logic-Only Core Report (excludes behavioral FRAM array)
+delete u_nv_fram
+clean
+tee -o synth/sky130/ge_logic_only_report.txt stat

@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Wed Dec  2 00:39:25 2026
+| Host         : Pavilion running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file synth/vivado_artix7/reports/post_synth_util_hier.rpt
+| Design       : rv32i_intermittent_top
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+-------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|          Instance          |          Module         | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+-------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| rv32i_intermittent_top     |                   (top) |       6421 |       6421 |       0 |    0 | 11760 |      0 |      0 |          0 |
+|   (rv32i_intermittent_top) |                   (top) |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|   u_core                   | rv32i_core_intermittent |       3076 |       3076 |       0 |    0 |  1666 |      0 |      0 |          0 |
+|     (u_core)               | rv32i_core_intermittent |       1955 |       1955 |       0 |    0 |   611 |      0 |      0 |          0 |
+|     u_regfile              |           regfile_dirty |       1090 |       1090 |       0 |    0 |  1055 |      0 |      0 |          0 |
+|   u_nv_fram                |           nv_fram_model |       2573 |       2573 |       0 |    0 |  9217 |      0 |      0 |          0 |
+|   u_nvp_ctrl               |          nvp_controller |        200 |        200 |       0 |    0 |   105 |      0 |      0 |          0 |
+|   u_war_undo               |         war_undo_buffer |        572 |        572 |       0 |    0 |   772 |      0 |      0 |          0 |
++----------------------------+-------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

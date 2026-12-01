@@ -1,0 +1,12 @@
+# Vivado scratch & checkpoint artifacts
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+clockInfo.txt
+vivado_featurestore.json
+
+# Icarus Verilog simulation outputs
+sim/*.vvp
+sim/*.vcd

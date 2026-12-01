@@ -1,0 +1,248 @@
+
+24. Printing statistics.
+
+=== rv32i_intermittent_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       64 wires
+      690 wire bits
+       53 public wires
+      679 public wire bits
+       13 ports
+      273 port bits
+       11 cells
+        6   $_NAND_
+        5   $_NOT_
+        4 submodules
+        1   $paramod$072912735ce1237d5dcb27df1a0f9e56d91e97c0\nvp_controller
+        1   nv_fram_model
+        1   rv32i_core_intermittent
+        1   war_undo_buffer
+
+=== nv_fram_model ===
+
+        +----------Local Count, excluding submodules.
+        | 
+   131336 wires
+   148485 wire bits
+      314 public wires
+     9527 public wire bits
+       22 ports
+      253 port bits
+   148288 cells
+     9218   $_DFFE_PP0P_
+    98966   $_NAND_
+    40104   $_NOT_
+
+=== war_undo_buffer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5247 wires
+     6291 wire bits
+       68 public wires
+      880 public wire bits
+       15 ports
+      177 port bits
+     6055 cells
+      766   $_DFFE_PP0P_
+        1   $_DFF_PP0_
+     2260   $_NAND_
+     3028   $_NOT_
+
+=== $paramod$072912735ce1237d5dcb27df1a0f9e56d91e97c0\nvp_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1027 wires
+     1617 wire bits
+       41 public wires
+      371 public wire bits
+       37 ports
+      345 port bits
+     1369 cells
+       96   $_DFFE_PP0P_
+        3   $_DFFE_PP1P_
+        6   $_DFF_PP0_
+      694   $_NAND_
+      570   $_NOT_
+
+=== rv32i_core_intermittent ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2608 wires
+     4014 wire bits
+      114 public wires
+     1396 public wire bits
+       30 ports
+      358 port bits
+     3407 cells
+        6   $_DFFE_PP0N_
+      586   $_DFFE_PP0P_
+        3   $_DFFE_PP1P_
+     1940   $_NAND_
+      872   $_NOT_
+        8 submodules
+        1   alu
+        1   alu_control
+        1   control
+        1   forwarding_unit
+        1   hazard_throttle_unit
+        1   imem
+        1   imm_gen
+        1   regfile_dirty
+
+=== hazard_throttle_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      105 wires
+      117 wire bits
+       15 public wires
+       27 public wire bits
+       15 ports
+       27 port bits
+       94 cells
+       55   $_NAND_
+       39   $_NOT_
+
+=== regfile_dirty ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    17950 wires
+    20306 wire bits
+       56 public wires
+     1297 public wire bits
+       21 ports
+      235 port bits
+    20022 cells
+      992   $_DFFE_PP0P_
+       31   $_DFF_PP0_
+    11112   $_NAND_
+     7887   $_NOT_
+
+=== forwarding_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      146 wires
+      164 wire bits
+        8 public wires
+       26 public wire bits
+        8 ports
+       26 port bits
+      142 cells
+       92   $_NAND_
+       50   $_NOT_
+
+=== imem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+       96 wire bits
+        3 public wires
+       96 public wire bits
+        2 ports
+       64 port bits
+
+=== imm_gen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       91 wires
+      159 wire bits
+        3 public wires
+       71 public wire bits
+        2 ports
+       64 port bits
+      120 cells
+       91   $_NAND_
+       29   $_NOT_
+
+=== control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       60 wires
+       68 wire bits
+       11 public wires
+       19 public wire bits
+       11 ports
+       19 port bits
+       61 cells
+       32   $_NAND_
+       29   $_NOT_
+
+=== alu_control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+       43 wire bits
+        4 public wires
+       10 public wire bits
+        4 ports
+       10 port bits
+       37 cells
+       21   $_NAND_
+       16   $_NOT_
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2261 wires
+     2423 wire bits
+       10 public wires
+      172 public wire bits
+        7 ports
+      103 port bits
+     2286 cells
+     1695   $_NAND_
+      591   $_NOT_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+   181892 rv32i_intermittent_top
+     1369 $paramod$072912735ce1237d5dcb27df1a0f9e56d91e97c0\nvp_controller
+   148288 nv_fram_model
+     3407 rv32i_core_intermittent
+     2286   alu
+       37   alu_control
+       61   control
+      142   forwarding_unit
+       94   hazard_throttle_unit
+      120   imm_gen
+    20022   regfile_dirty
+     6055 war_undo_buffer
+
+        +----------Count including submodules.
+        | 
+   160935 wires
+   184473 wire bits
+      700 public wires
+    14571 public wire bits
+      187 ports
+     1954 port bits
+        - memories
+        - memory bits
+        - processes
+   181892 cells
+        6   $_DFFE_PP0N_
+    11658   $_DFFE_PP0P_
+        6   $_DFFE_PP1P_
+       38   $_DFF_PP0_
+   116964   $_NAND_
+    53220   $_NOT_
+        4 submodules
+        1   $paramod$072912735ce1237d5dcb27df1a0f9e56d91e97c0\nvp_controller
+        1   nv_fram_model
+        1   rv32i_core_intermittent
+        1   war_undo_buffer
+

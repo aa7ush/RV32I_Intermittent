@@ -1,0 +1,36 @@
+# Read SkyWater 130nm High-Density Standard Cell Library (1.8V, 25C Typical)
+read_liberty -lib synth/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Read all RTL files
+read_verilog rtl/core/alu.v
+read_verilog rtl/core/control.v
+read_verilog rtl/core/imm_gen.v
+read_verilog rtl/core/imem.v
+read_verilog rtl/core/forwarding_unit.v
+read_verilog rtl/core/regfile_dirty.v
+read_verilog rtl/core/hazard_throttle_unit.v
+read_verilog rtl/core/rv32i_core_intermittent.v
+read_verilog rtl/nvp/nvp_controller.v
+read_verilog rtl/nvp/war_undo_buffer.v
+read_verilog rtl/nvp/nv_fram_model.v
+read_verilog rtl/top/rv32i_intermittent_top.v
+
+# Elaborate & Check Hierarchy
+hierarchy -check -top rv32i_intermittent_top
+
+# High-level synthesis & FSM optimization
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+
+# Map flip-flops & combinational logic to SkyWater 130nm standard cells
+dfflibmap -liberty synth/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty synth/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib -D 20000
+clean
+
+# 1. Full SoC Hierarchical ASIC Area (um^2)
+tee -o synth/sky130/sky130_area_report.txt stat -liberty synth/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# 2. Logic-Only Core Area (excludes behavioral FRAM array, which is a macro in ASIC)
+delete u_nv_fram
+clean
+tee -o synth/sky130/sky130_logic_only_report.txt stat -liberty synth/sky130/sky130_fd_sc_hd__tt_025C_1v80.lib
